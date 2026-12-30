@@ -58,6 +58,13 @@ def get_session_secret() -> bytes:
     if env_sec:
         return env_sec.encode("utf-8")
     sec_path = GOLD_DIR / "secret.key"
+    if _db_enabled():
+        doc = read_json_safe(GOLD_DIR / "secret.json")
+        if isinstance(doc, dict) and doc.get("secret"):
+            return str(doc["secret"]).encode("utf-8")
+        new_sec = sec_path.read_text(encoding="utf-8").strip() if sec_path.exists() else secrets.token_hex(32)
+        write_json(GOLD_DIR / "secret.json", {"secret": new_sec})
+        return new_sec.encode("utf-8")
     if sec_path.exists():
         return sec_path.read_text(encoding="utf-8").strip().encode("utf-8")
     GOLD_DIR.mkdir(parents=True, exist_ok=True)
@@ -306,7 +313,77 @@ DEFAULT_CONFIG = {
 }
 
 
+_DATABASE_URL = (os.environ.get("DATABASE_URL") or "").strip()
+_DB_LOCK = threading.Lock()
+_DB_READY = False
+_DB_MEM_CACHE: dict[str, object] = {}
+_DB_SKIP_FILES = {"calendar_cache.json", "cot_cache.json"}
+
+
+def _db_enabled() -> bool:
+    return bool(_DATABASE_URL)
+
+
+def _db_doc_key(path: Path) -> str | None:
+    if path.name in _DB_SKIP_FILES:
+        return None
+    try:
+        return path.resolve().relative_to(GOLD_DIR.resolve()).as_posix()
+    except Exception:
+        return path.name
+
+
+def _db_conn():
+    import psycopg
+    dsn = _DATABASE_URL
+    if dsn.startswith("postgres://"):
+        dsn = "postgresql://" + dsn[len("postgres://"):]
+    return psycopg.connect(dsn, autocommit=True)
+
+
+def _db_ensure_table() -> bool:
+    global _DB_READY
+    if not _db_enabled():
+        return False
+    if _DB_READY:
+        return True
+    with _DB_LOCK:
+        if _DB_READY:
+            return True
+        try:
+            with _db_conn() as conn:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS sloth_kv_store (
+                        doc_key TEXT PRIMARY KEY,
+                        payload TEXT NOT NULL,
+                        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                    )
+                    """
+                )
+            _DB_READY = True
+            return True
+        except Exception:
+            return False
+
+
 def read_json_safe(path: Path, default=None):
+    key = _db_doc_key(path) if _db_enabled() else None
+    if key is not None:
+        with _DB_LOCK:
+            if key in _DB_MEM_CACHE:
+                return json.loads(json.dumps(_DB_MEM_CACHE[key]))
+        if _db_ensure_table():
+            try:
+                with _db_conn() as conn:
+                    row = conn.execute("SELECT payload FROM sloth_kv_store WHERE doc_key = %s", (key,)).fetchone()
+                if row and row[0] is not None:
+                    val = json.loads(row[0])
+                    with _DB_LOCK:
+                        _DB_MEM_CACHE[key] = val
+                    return json.loads(json.dumps(val))
+            except Exception:
+                pass
     if not path.exists():
         return default
     try:
@@ -317,7 +394,24 @@ def read_json_safe(path: Path, default=None):
 
 def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    raw = json.dumps(data, indent=2, ensure_ascii=False)
+    path.write_text(raw + "\n", encoding="utf-8")
+    key = _db_doc_key(path) if _db_enabled() else None
+    if key is not None and _db_ensure_table():
+        try:
+            with _DB_LOCK:
+                _DB_MEM_CACHE[key] = json.loads(raw)
+            with _db_conn() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO sloth_kv_store (doc_key, payload, updated_at)
+                    VALUES (%s, %s, NOW())
+                    ON CONFLICT (doc_key) DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()
+                    """,
+                    (key, raw),
+                )
+        except Exception:
+            pass
 
 
 FOREX_MAJORS = [
@@ -4936,6 +5030,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(manifest)
             return
 
+        if parsed.path == "/api/health":
+            self.send_json({"ok": True, "storage": "postgres" if _db_enabled() else "local_json", "db_ready": _db_ensure_table() if _db_enabled() else False})
+            return
         if parsed.path == "/api/auth/me":
             self.send_json({"ok": True, "user": user, "mode": mode})
             return
