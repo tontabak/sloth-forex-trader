@@ -251,15 +251,35 @@
     .news-item a:hover { color: var(--gold-light); }
     .news-meta { font-size: 12px; color: var(--muted); }
 
-    #mobile-menu-btn { display: none; }
-    @media (max-width: 900px) {
-      body { grid-template-columns: 1fr; }
+    #mobile-menu-btn, #mobile-nav-close, #mobile-nav-backdrop { display: none; }
+    :where(div, section, article):has(> table) { min-width: 0; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 768px) {
+      :where(div, section, article):has(> table) > table { min-width: 820px; }
+      :where(div, section, article):has(> table) > table th { white-space: nowrap; }
+      :where(div, section, article):has(> table) > table td { white-space: nowrap; }
+    }
+    @media (max-width: 1120px) {
+      body { grid-template-columns: minmax(0, 1fr); }
+      body:has(aside.open) { overflow: hidden; }
       #mobile-menu-btn { display: inline-flex; }
-      aside {
-        position: fixed; left: -310px; top: 0; bottom: 0; width: 288px; z-index: 600;
-        transition: left .22s ease; box-shadow: 12px 0 36px rgba(0,0,0,0.65);
+      #mobile-nav-close { display: grid; place-items: center; margin-left: auto; flex: 0 0 42px; height: 42px; }
+      #mobile-nav-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 599; background: rgb(0 5 14 / 72%);
+        visibility: hidden; opacity: 0; transition: opacity .22s, visibility .22s;
       }
-      aside.open { left: 0; }
+      aside.open + #mobile-nav-backdrop { visibility: visible; opacity: 1; }
+      aside {
+        position: fixed; left: 0; top: 0; width: 340px; max-width: 85vw; height: 100dvh; z-index: 600;
+        overflow-y: auto; overscroll-behavior: contain; transform: translateX(-100%); visibility: hidden;
+        transition: transform .22s ease, visibility .22s;
+      }
+      aside.open { transform: translateX(0); visibility: visible; }
+      aside .nav-btn { min-height: 44px; padding-block: 10px; }
+      aside > * { flex-shrink: 0; }
+      :is(#auth-modal, #briefing-modal) { padding: 0 !important; }
+      :is(#auth-modal, #briefing-modal) > .card {
+        width: min(94vw, 680px) !important; max-height: 88dvh; overflow-y: auto; padding: 16px !important;
+      }
     }
     /* Navigation and market data */
     body, button, input, select { font-variant-numeric: tabular-nums; }
@@ -300,6 +320,51 @@
       .card { padding: 14px; }
       .topbar-left { gap: 5px; }
     }
+    @media (max-width: 768px) {
+      header.topbar { position: relative; padding: 10px 12px; gap: 6px; }
+      .topbar-left { gap: 6px; }
+      #auth-modal > .card > div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+      .ticker-bar:first-child {
+        display: grid; grid-template-columns: auto minmax(0, 1fr) 67px 42px;
+        grid-template-areas: "menu pair pair refresh" "time time live live" "custom custom add add";
+      }
+      .ticker-bar:first-child > .btn { padding-inline: 7px; justify-content: center; }
+      .ticker-bar:first-child > #global-interval + button { font-size: 0 !important; }
+      #global-interval + button::before { content: "🔄"; font-size: 17px; }
+      #live-interval { max-width: 115px; padding-inline: 4px; }
+      #mobile-menu-btn { grid-area: menu; }
+      #global-symbol { grid-area: pair; }
+      #global-interval { grid-area: time; }
+      #global-interval + button { grid-area: refresh; }
+      #custom-fx-input { grid-area: custom; width: 100% !important; }
+      #custom-fx-input + button { grid-area: add; }
+      #live-interval { grid-area: live; }
+      .topbar :is(input, select, button) { min-height: 40px; min-width: 0; }
+      .topbar :is(input, select) { width: 100%; font-size: 16px !important; }
+      .topbar .badge, #top-selected-strip *, #top-world-clock * { white-space: normal; overflow-wrap: anywhere; }
+      #top-selected-strip, #top-world-clock { gap: 4px 10px !important; text-align: left !important; }
+      #top-world-clock > div { justify-content: flex-start !important; }
+    }
+    @media (max-width: 640px) {
+      .content { padding: 12px 10px; }
+      .content, .section { gap: 12px; }
+      .card { padding: 14px; border-radius: 14px; overflow-wrap: anywhere; }
+      .card h3 { font-size: 16px; flex-wrap: wrap; }
+      .card :is(div, form, label, fieldset, pre) { min-width: 0; max-width: 100%; }
+      .card pre { white-space: pre-wrap; }
+      .grid-cards, .grid-2, .grid-3, .grid-4, .grid-5, .pipe-grid { grid-template-columns: 1fr !important; }
+      .kpi-grid, #dash-mtf-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+      .kpi { padding: 11px 12px; overflow-wrap: anywhere; }
+      .kpi-lbl { font-size: 12.5px; }
+      .kpi-val { font-size: clamp(18px, 4.8vw, 20px) !important; }
+      .card :is(input:not([type=checkbox],[type=radio],[type=range]), select, textarea) {
+        min-height: 42px; min-width: 0; max-width: 100%; font-size: 16px !important;
+      }
+      .card :is(button, .btn) { min-height: 40px; max-width: 100%; white-space: normal; }
+      .chart-box:not(#rsi-chart-wrap, #macd-chart-wrap), #tv-widget-container, #tv-split-left, #tv-split-right {
+        height: clamp(340px, 46dvh, 420px) !important;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       .section.active { animation: none; }
       aside, .nav-btn, .btn, .kpi { transition: none; }
@@ -314,6 +379,7 @@
         <h1>SLOTH Forex Trader</h1>
         <p>เทรด Forex อย่างใจเย็นแบบสลอธมือโปร</p>
       </div>
+      <button type="button" class="btn" id="mobile-nav-close" aria-label="ปิดเมนู">✕</button>
     </div>
 
     <div>
@@ -363,6 +429,7 @@
     </div>
 
   </aside>
+  <div id="mobile-nav-backdrop" aria-hidden="true"></div>
 
   <main>
     <header class="topbar">
@@ -402,7 +469,7 @@
             <option value="4h">4 ชั่วโมง (Trend)</option>
             <option value="1d">1 วัน (Daily Macro)</option>
           </select>
-          <button class="btn primary" onclick="refreshAll()">🔄 อัปเดต</button>
+          <button class="btn primary" aria-label="อัปเดต" onclick="refreshAll()">🔄 อัปเดต</button>
           <select id="live-interval" onchange="setupLiveRefresh()" style="font-size:14.5px;">
             <option value="5000">⚡ ทุก 5 วิ</option>
             <option value="10000" selected>⚡ ทุก 10 วิ</option>
@@ -3057,6 +3124,20 @@
     function toggleMobileMenu() {
       document.querySelector('aside')?.classList.toggle('open');
     }
+
+    (() => {
+      const drawer = document.querySelector('aside');
+      const mobile = matchMedia('(max-width: 1120px)');
+      const close = () => drawer.classList.remove('open');
+      document.getElementById('mobile-nav-backdrop').addEventListener('click', close);
+      drawer.addEventListener('click', event => {
+        if (mobile.matches && event.target.closest('.nav-btn, #mobile-nav-close')) close();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobile.matches) close();
+      });
+      mobile.addEventListener('change', close);
+    })();
 
     function onSymbolChange() {
       const s = sym();
