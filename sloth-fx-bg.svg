@@ -1,88 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="meshCyan" cx="78%" cy="22%" r="58%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.20"/>
-      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    <radialGradient id="meshIndigo" cx="46%" cy="35%" r="74%">
+      <stop stop-color="#10263d"/><stop offset="1" stop-color="#030813"/>
     </radialGradient>
-    <radialGradient id="meshIndigo" cx="18%" cy="15%" r="52%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#0f172a" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    <radialGradient id="meshCyan" cx="94%" cy="18%" r="54%">
+      <stop stop-color="#06b6d4" stop-opacity=".15"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="meshEmerald" cx="62%" cy="88%" r="48%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    <radialGradient id="meshEmerald" cx="24%" cy="94%" r="49%">
+      <stop stop-color="#10b981" stop-opacity=".13"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.05"/>
-      <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0.25"/>
+    <linearGradient id="waveCyan">
+      <stop stop-color="#06b6d4"/><stop offset=".55" stop-color="#67e8f9" stop-opacity=".23"/><stop offset="1" stop-color="#22d3ee"/>
     </linearGradient>
-    <linearGradient id="waveSoft" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.02"/>
-      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06"/>
+    <linearGradient id="waveSoft">
+      <stop stop-color="#34d399"/><stop offset=".6" stop-color="#10b981" stop-opacity=".24"/><stop offset="1" stop-color="#06b6d4"/>
     </linearGradient>
-    <pattern id="microGrid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#38bdf8" stroke-opacity="0.045" stroke-width="1"/>
-      <circle cx="60" cy="60" r="1" fill="#22d3ee" fill-opacity="0.14"/>
+    <pattern id="microGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H48" fill="none" stroke="#a5d8f8" stroke-opacity=".09"/>
     </pattern>
+    <pattern id="coordinates" width="192" height="192" patternUnits="userSpaceOnUse">
+      <path d="M91 96h10m-5-5v10" stroke="#a5d8f8" stroke-opacity=".21"/>
+    </pattern>
+    <radialGradient id="halo">
+      <stop stop-color="#67e8f9" stop-opacity=".32"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <g id="node">
+      <circle r="38" fill="url(#halo)"/>
+      <circle r="8" fill="none" stroke="currentColor" stroke-opacity=".29"/>
+      <circle r="2.6" fill="currentColor"/>
+    </g>
   </defs>
-
-  <!-- Deep Obsidian Base + Atmospheric Mesh -->
-  <rect width="1920" height="1080" fill="#030712"/>
-  <rect width="1920" height="1080" fill="url(#microGrid)"/>
-  <rect width="1920" height="1080" fill="url(#meshCyan)"/>
-  <rect width="1920" height="1080" fill="url(#meshIndigo)"/>
-  <rect width="1920" height="1080" fill="url(#meshEmerald)"/>
-
-  <!-- Precision Orbital Telemetry Rings (Top-Right) -->
-  <g transform="translate(1520, 260)" fill="none">
-    <circle r="420" stroke="#22d3ee" stroke-opacity="0.07" stroke-width="1"/>
-    <circle r="330" stroke="#38bdf8" stroke-opacity="0.10" stroke-width="1.2" stroke-dasharray="8 12"/>
-    <circle r="240" stroke="#10b981" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 9"/>
-    <circle r="150" stroke="#6366f1" stroke-opacity="0.14" stroke-width="1.5"/>
-    <line x1="-450" y1="0" x2="450" y2="0" stroke="#22d3ee" stroke-opacity="0.05" stroke-width="1"/>
-    <line x1="0" y1="-450" x2="0" y2="450" stroke="#22d3ee" stroke-opacity="0.05" stroke-width="1"/>
+  <path fill="url(#meshIndigo)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#meshCyan)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#meshEmerald)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#microGrid)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#coordinates)" d="M0 0h1920v1080H0z"/>
+  <g fill="none" stroke="url(#waveCyan)" opacity=".34">
+    <path d="M-20 675C310 680 340 246 740 380S1300 660 1632 288Q1780 120 1950 168"/>
+    <path opacity=".5" d="M-20 690C310 710 348 212 740 380S1300 712 1632 288Q1780 92 1950 150"/>
+    <path stroke-dasharray="3 8" d="M-20 712C310 730 350 198 740 380S1300 746 1632 288Q1780 70 1950 126"/>
   </g>
-
-  <!-- Neural Liquidity Flow Curves -->
-  <g fill="none">
-    <path d="M 0 880 C 320 820, 560 910, 880 760 C 1180 620, 1480 680, 1920 420" stroke="url(#waveCyan)" stroke-width="2.5"/>
-    <path d="M 0 930 C 360 890, 640 780, 960 810 C 1280 840, 1560 590, 1920 510" stroke="url(#waveSoft)" stroke-width="1.8"/>
-    <path d="M 0 790 C 420 740, 720 840, 1120 670 C 1440 530, 1680 560, 1920 340" stroke="url(#waveSoft)" stroke-width="1.2" stroke-dasharray="5 7"/>
+  <g fill="none" stroke="url(#waveSoft)" opacity=".36">
+    <path d="M-20 965Q280 1030 480 864C885 528 1040 620 1440 768S1770 600 1950 530"/>
+    <path opacity=".6" d="M-20 1000Q280 1050 480 864C885 490 1040 571 1440 768S1770 639 1950 555"/>
+    <path opacity=".4" d="M-20 1020Q280 1070 480 864C885 455 1040 540 1440 768S1770 674 1950 580"/>
   </g>
-
-  <!-- Sleek Minimal Quant Candlestick Array (Bottom-Right) -->
-  <g opacity="0.22">
-    <g fill="#10b981" stroke="#34d399" stroke-width="1.5">
-      <line x1="1260" y1="740" x2="1260" y2="830"/><rect x="1252" y="762" width="16" height="44" rx="2"/>
-      <line x1="1310" y1="710" x2="1310" y2="800"/><rect x="1302" y="730" width="16" height="46" rx="2"/>
-      <line x1="1410" y1="660" x2="1410" y2="755"/><rect x="1402" y="682" width="16" height="48" rx="2"/>
-      <line x1="1460" y1="620" x2="1460" y2="715"/><rect x="1452" y="640" width="16" height="50" rx="2"/>
-      <line x1="1560" y1="585" x2="1560" y2="680"/><rect x="1552" y="604" width="16" height="46" rx="2"/>
-      <line x1="1660" y1="520" x2="1660" y2="615"/><rect x="1652" y="542" width="16" height="50" rx="2"/>
-      <line x1="1710" y1="485" x2="1710" y2="585"/><rect x="1702" y="505" width="16" height="52" rx="2"/>
-    </g>
-    <g fill="#06b6d4" stroke="#22d3ee" stroke-width="1.5">
-      <line x1="1360" y1="720" x2="1360" y2="805"/><rect x="1352" y="742" width="16" height="38" rx="2"/>
-      <line x1="1510" y1="635" x2="1510" y2="720"/><rect x="1502" y="655" width="16" height="40" rx="2"/>
-      <line x1="1610" y1="575" x2="1610" y2="660"/><rect x="1602" y="595" width="16" height="42" rx="2"/>
-    </g>
+  <g color="#67e8f9" opacity=".68">
+    <use href="#node" x="1632" y="288"/><use href="#node" x="740" y="380"/>
   </g>
-
-  <!-- Minimal Geometric HUD Corner Accents -->
-  <g stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.5" fill="none">
-    <polyline points="40,70 40,40 70,40"/>
-    <polyline points="1850,40 1880,40 1880,70"/>
-    <polyline points="40,1010 40,1040 70,1040"/>
-    <polyline points="1850,1040 1880,1040 1880,1010"/>
-  </g>
-
-  <!-- Subtle Institutional Monogram Watermark -->
-  <g transform="translate(1520, 260)" opacity="0.22" text-anchor="middle">
-    <text y="-6" fill="#67e8f9" font-family="monospace" font-size="28" font-weight="800" letter-spacing="6">SLOTH FX</text>
-    <text y="22" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="600" letter-spacing="4">QUANT TERMINAL</text>
+  <g color="#34d399" opacity=".72">
+    <use href="#node" x="480" y="864"/><use href="#node" x="1440" y="768"/>
   </g>
 </svg>
