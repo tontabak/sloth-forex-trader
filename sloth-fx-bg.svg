@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="bgGlow" cx="72%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#040914" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="leftGlow" cx="15%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomGlow" cx="45%" cy="92%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fxLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="slothFx" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Ocean Midnight -->
+  <rect width="1920" height="1080" fill="#040914"/>
+  <rect width="1920" height="1080" fill="url(#bgGlow)"/>
+  <rect width="1920" height="1080" fill="url(#leftGlow)"/>
+  <rect width="1920" height="1080" fill="url(#bottomGlow)"/>
+
+  <!-- Global FX Coordinate Grid & Session Arcs -->
+  <g stroke="#22d3ee" stroke-opacity="0.045" stroke-width="1">
+    <line x1="0" y1="220" x2="1920" y2="220"/>
+    <line x1="0" y1="440" x2="1920" y2="440"/>
+    <line x1="0" y1="660" x2="1920" y2="660"/>
+    <line x1="0" y1="880" x2="1920" y2="880"/>
+    <line x1="380" y1="0" x2="380" y2="1080"/>
+    <line x1="760" y1="0" x2="760" y2="1080"/>
+    <line x1="1140" y1="0" x2="1140" y2="1080"/>
+    <line x1="1520" y1="0" x2="1520" y2="1080"/>
+    <path d="M 140 760 Q 640 240 1360 480" fill="none" stroke="#10b981" stroke-opacity="0.14" stroke-dasharray="6,8" stroke-width="1.5"/>
+    <path d="M 280 920 Q 820 420 1720 260" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-dasharray="6,8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Subtle Floating FX Pair Watermarks -->
+  <g fill="#22d3ee" fill-opacity="0.07" font-family="monospace" font-weight="700" font-size="22">
+    <text x="120" y="180">EUR/USD</text>
+    <text x="480" y="340">GBP/USD</text>
+    <text x="220" y="560">USD/JPY</text>
+    <text x="680" y="840">AUD/USD</text>
+  </g>
+
+  <!-- Background Cyan/Emerald Candlestick Wave -->
+  <g opacity="0.20">
+    <path d="M 80 860 Q 320 790 520 820 T 940 650 T 1360 520 T 1860 300" fill="none" stroke="url(#fxLine)" stroke-width="3"/>
+    <g fill="#10b981" stroke="#34d399" stroke-width="2">
+      <line x1="180" y1="770" x2="180" y2="890"/><rect x="168" y="800" width="24" height="60" rx="3"/>
+      <line x1="260" y1="740" x2="260" y2="850"/><rect x="248" y="765" width="24" height="55" rx="3"/>
+      <line x1="420" y1="710" x2="420" y2="820"/><rect x="408" y="730" width="24" height="60" rx="3"/>
+      <line x1="500" y1="680" x2="500" y2="800"/><rect x="488" y="705" width="24" height="65" rx="3"/>
+      <line x1="580" y1="640" x2="580" y2="750"/><rect x="568" y="660" width="24" height="55" rx="3"/>
+      <line x1="740" y1="590" x2="740" y2="710"/><rect x="728" y="615" width="24" height="60" rx="3"/>
+      <line x1="820" y1="550" x2="820" y2="670"/><rect x="808" y="575" width="24" height="65" rx="3"/>
+      <line x1="900" y1="510" x2="900" y2="630"/><rect x="888" y="535" width="24" height="60" rx="3"/>
+    </g>
+    <g fill="#06b6d4" stroke="#22d3ee" stroke-width="2">
+      <line x1="340" y1="760" x2="340" y2="880"/><rect x="328" y="785" width="24" height="65" rx="3"/>
+      <line x1="660" y1="660" x2="660" y2="770"/><rect x="648" y="685" width="24" height="55" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Stylized SLOTH Forex Emblem -->
+  <g transform="translate(1360, 480)" opacity="0.92">
+    <circle cx="0" cy="0" r="305" fill="none" stroke="#10b981" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4,10"/>
+    <circle cx="0" cy="0" r="275" fill="none" stroke="#06b6d4" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="12,8"/>
+    <circle cx="0" cy="0" r="245" fill="url(#slothFx)" stroke="#22d3ee" stroke-opacity="0.26" stroke-width="2.5"/>
+    <ellipse cx="0" cy="10" rx="195" ry="170" fill="#061020" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="3"/>
+    <ellipse cx="0" cy="22" rx="150" ry="125" fill="#0d1b33" fill-opacity="0.68"/>
+    <ellipse cx="-72" cy="-5" rx="54" ry="38" transform="rotate(-16 -72 -5)" fill="#040914" fill-opacity="0.88" stroke="#06b6d4" stroke-opacity="0.34" stroke-width="2"/>
+    <ellipse cx="72" cy="-5" rx="54" ry="38" transform="rotate(16 72 -5)" fill="#040914" fill-opacity="0.88" stroke="#06b6d4" stroke-opacity="0.34" stroke-width="2"/>
+    <rect x="-126" y="-34" width="106" height="58" rx="16" fill="#06b6d4" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
+    <rect x="20" y="-34" width="106" height="58" rx="16" fill="#06b6d4" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
+    <line x1="-20" y1="-8" x2="20" y2="-8" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
+    <polyline points="-108,8 -88,-6 -68,2 -42,-16" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="2.5"/>
+    <polyline points="38,8 58,-6 78,2 104,-16" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="2.5"/>
+    <ellipse cx="0" cy="46" rx="22" ry="14" fill="#22d3ee" fill-opacity="0.5"/>
+    <path d="M -38 78 Q 0 104 38 78" fill="none" stroke="#67e8f9" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="0" y="-172" text-anchor="middle" fill="#67e8f9" fill-opacity="0.48" font-family="monospace" font-size="22" font-weight="700">$ • € • £ • ¥</text>
+  </g>
+</svg>
