@@ -296,6 +296,7 @@
       <button class="nav-btn" data-tab="compound-sim"><span>🎲 จำลองปั้นพอร์ต &amp; Streak</span></button>
       <button class="nav-btn" data-tab="journal"><span>📒 Trade Journal &amp; สถิติ</span><span class="badge" id="nav-j-count">0</span></button>
       <button class="nav-btn" data-tab="playbook"><span>📚 คัมภีร์ Forex (Playbook)</span></button>
+      <button class="nav-btn" data-tab="manual"><span>📖 คู่มือใช้งานทุกระบบ</span><span class="badge ok">GUIDE</span></button>
     </div>
 
     <div>
@@ -912,6 +913,149 @@
               </ul>
             </div>
           </details>
+        </div>
+      </section>
+
+            <!-- TAB: COMPREHENSIVE USER MANUAL (ALL SYSTEMS) -->
+      <section class="section" id="tab-manual">
+        <div class="card gold-edge">
+          <h3>
+            <span>📖 คู่มือการใช้งาน SLOTH Forex Trader ทุกระบบ (ฉบับสมบูรณ์แบบละเอียด)</span>
+            <span class="badge ok">ALL-IN-ONE MANUAL</span>
+          </h3>
+          <p class="desc">อธิบายขั้นตอนการใช้งานทุกเมนู ทุกปุ่ม ทุกสูตรคำนวณ และ Workflow การเทรด Forex ให้ทำกำไรอย่างต่อเนื่องตั้งแต่เริ่มต้นจนถึงระดับกองทุน</p>
+          <div class="row" style="gap:8px;">
+            <input id="manual-search" placeholder="🔍 ค้นหาหัวข้อในคู่มือ เช่น Lot, TP1, Killzone, COT, Prop Firm, Bar Replay..." oninput="filterManualSections()" style="flex:1;" />
+            <button class="btn" onclick="document.getElementById('manual-search').value=''; filterManualSections();">ล้างคำค้น</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px; border-radius:10px; background:rgba(4,9,20,0.75); border:1px solid rgba(34,211,238,0.22); font-size:12.5px;">
+            <span style="color:#67e8f9; font-weight:700; margin-right:4px;">📑 สารบัญด่วน:</span>
+            <a href="#man-sec-1" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">1. เริ่มต้น &amp; Topbar</a>
+            <a href="#man-sec-2" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">2. สแกนตลาด &amp; 10 คู่เงิน</a>
+            <a href="#man-sec-3" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">3. กราฟ 3 โหมด &amp; สภาวะตลาด</a>
+            <a href="#man-sec-4" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">4. Prop Firm / COT / Exposure</a>
+            <a href="#man-sec-5" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">5. แผนเทรด / Lot / Risk / Replay</a>
+            <a href="#man-sec-6" style="color:#e2e8f0; text-decoration:none; padding:2px 8px; border-radius:6px; background:rgba(255,255,255,0.05);">6. เดโม่ / Journal / สมาชิก / Daily Routine</a>
+          </div>
+        </div>
+
+        <!-- SECTION 1 -->
+        <div class="card manual-sec" id="man-sec-1">
+          <h3><span>1️⃣ การเริ่มต้นใช้งาน, แถบ Topbar, นาฬิกาโลก &amp; ป๊อบอัพแจ้งเตือน</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p><b>• การเข้าสู่ระบบ / ผู้มาเยือน:</b> เมื่อเปิดเว็บครั้งแรกจะมีหน้าต่างให้เลือกระหว่าง <b>เข้าสู่ระบบ / สมัครสมาชิก</b> (แนะนำสำหรับเพื่อนหรือผู้ใช้จริง เพราะแยกพอร์ตเดโม่, Trade Journal, กฎ Prop Firm และการแจ้งเตือน LINE/Telegram ของใครของมัน 100%) หรือกด <b>ทดลองใช้งานแบบผู้เยี่ยมชม (Guest)</b> ทันที</p>
+            <p><b>• ป๊อบอัพ ⚡ SLOTH Daily Briefing:</b> ทันทีที่เข้าสู่ระบบหรือเข้าโหมด Guest ระบบจะเด้งหน้าต่างสรุปสำคัญ 4 ช่องขึ้นมาอัตโนมัติ ได้แก่:</p>
+            <ul>
+              <li><b>1) ราคาสดของคู่เงินที่เลือก</b> + % เปลี่ยนแปลง + High/Low + ATR + ขนาด 1 Pip + สัญญาณ + Lot แนะนำ</li>
+              <li><b>2) 🚨 แจ้งเตือนสำคัญ (Alerts):</b> เตือนข่าวแดงธนาคารกลางใน 30 นาที, ข่าว High Impact ถัดไป, Session ตลาดปัจจุบัน และสถานะ Losing-Streak Guard</li>
+              <li><b>3) 🧠 สิ่งที่ควรรู้ตอนนี้ (Intel):</b> Market Regime (`TRENDING`/`RANGING`/`SHOCK`), คู่แข็งสุด vs อ่อนสุด, Macro Bias และ Prop Daily DD คงเหลือ</li>
+              <li><b>4) ✅ สิ่งที่ควรทำทันที &amp; 📰 ข่าวด่วน:</b> เช็กลิสต์ 4 ขั้นตอนพร้อมลิงก์คลิกเดียวไปยังแต่ละหน้า และข่าว Forex แปลไทยล่าสุด (กดปุ่ม <b>🔔 เปิดป๊อปอัพแจ้งเตือน</b> บน Dashboard เพื่อเรียกดูซ้ำได้ตลอด)</li>
+            </ul>
+            <p><b>• แถบ Topbar ด้านบนสุด (แสดงตลอดทุกหน้าจอ):</b></p>
+            <ul>
+              <li><b>เลือกคู่เงิน (16 คู่หลัก &amp; Crosses):</b> เลือกได้ทั้ง 7 Majors (`EUR/USD`, `GBP/USD`, `USD/JPY`, `AUD/USD`, `NZD/USD`, `USD/CHF`, `USDCAD`) และ 9 Crosses (`EUR/JPY`, `GBP/JPY`, `AUD/JPY`, `EUR/GBP`, `EUR/AUD`, `GBP/AUD`, `CAD/JPY`, `CHF/JPY`, `USD/THB`)</li>
+              <li><b>เพิ่มคู่เงินเอง:</b> พิมพ์ชื่อคู่เงินที่ต้องการในช่อง <code>เพิ่มคู่เงิน เช่น NZDUSD</code> แล้วกด <b>➕ คู่เงิน</b> ระบบจะเพิ่มเข้ารายการและดึงกราฟทันที</li>
+              <li><b>Timeframe &amp; Auto-Refresh:</b> เลือก TF ตั้งแต่ `1m` ถึง `1d` และตั้งอัปเดตราคาอัตโนมัติทุก `5 วิ / 10 วิ / 30 วิ`</li>
+              <li><b>แถบราคาคู่เงินสด (`#top-selected-strip`):</b> แสดงคู่เงินที่เลือก, ราคาสด, High/Low, ATR (Pips), ขนาด 1 Pip, สัญญาณ และ Entry/SL/TP ให้เห็นตลอดเวลา</li>
+              <li><b>นาฬิกา 4 ตลาด Forex (เวลาไทย BKK):</b> แสดงเวลาไทย, โตเกียว, ลอนดอน, นิวยอร์ก พร้อมสถานะ Session ปัจจุบัน:
+                <code>Sydney (05:00-14:00)</code> • <code>Tokyo (07:00-16:00)</code> • <code>London (14:00-23:00)</code> • <code>New York (19:00-04:00)</code> • <code>🔥 London+NY Overlap (19:00-23:00 น. วอลุ่มสูงสุด)</code> • <code>🌙 Rollover (04:00-05:00 น. สเปรดกว้าง งดเปิดไม้)</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="card manual-sec" id="man-sec-2">
+          <h3><span>2️⃣ หมวดที่ 1: สแกนตลาด &amp; ข่าวสาร (Scan)</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p><b>1. 📊 แดชบอร์ดตัดสินใจ (Dashboard):</b> ศูนย์รวมข้อมูลตัดสินใจใน 10 วินาที แสดงคำแนะนำหลัก (<code>BUY / SELL / WAIT</code>), ความมั่นใจ (%), 8 การ์ด KPI หลัก (ราคาคู่เงิน, MTF Confluence, คู่แข็งสุด-อ่อนสุด, DXY/US10Y, ความแรงชั่วโมงนี้, Risk/Lot, Market Regime, Prop Firm/Journal), Mini MTF 5 ไทม์เฟรม และเช็กลิสต์ก่อนเข้าเทรด 5 ข้อ</p>
+            <p><b>2. 📡 สแกน 10 คู่เงิน (Buy/Sell/TP1/TP2/TP3):</b></p>
+            <ul>
+              <li>สแกน 10 คู่เงินยอดนิยมพร้อมกันแบบคู่ขนาน เลือกไทม์เฟรมได้ (`5m`, `15m`, `1h`, `4h`, `1d`)</li>
+              <li><b>การ์ดสรุป BUY / SELL ด้านบน:</b> แยกคู่ที่น่าเข้าซื้อและน่าเข้าขายให้เห็นชัดเจน พร้อมตัวเลข 5 ช่อง: <code>ENTRY</code>, <code>SL</code>, <code>TP1 (1.5R)</code>, <code>TP2 (2.0R)</code>, <code>TP3 (3.0R)</code></li>
+              <li><b>ปุ่มกรอง &amp; ตาราง 8 คอลัมน์:</b> กดกรองดูเฉพาะ `BUY`, `SELL`, หรือ `WAIT` ได้ และกด <b>📈 กราฟ</b> เพื่อเปิดดูกราฟคู่นั้น หรือกด <b>🎯 ใช้แผน</b> เพื่อส่งค่า Entry/SL/TP ไปคำนวณ Lot &amp; ตรวจ Risk Check ทันที</li>
+            </ul>
+            <p><b>3. 💪 Currency Strength &amp; Margin:</b></p>
+            <ul>
+              <li><b>Currency Strength Meter:</b> วัดความแข็ง-อ่อนของ 8 สกุลเงิน (`USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF`) เรียงจาก #1 ถึง #8 และแนะนำ <b>คู่เงินน่าเทรดที่สุด</b> (จับคู่แข็งสุด vs อ่อนสุด)</li>
+              <li><b>Margin, Leverage &amp; Pip Calculator:</b> เลือกคู่เงิน, ขนาด Lot, Leverage (`1:50` ถึง `1:2000`) และ Spread (Pips) ระบบคำนวณ Units, Margin ที่ต้องใช้, มูลค่าต่อ 1 Pip และต้นทุน Spread ให้ทันที พร้อมเตือนกฎ <b>Triple Swap คืนวันพุธ</b></li>
+            </ul>
+            <p><b>4. 🌐 Macro &amp; ปฏิทินข่าว:</b> ติดตามดัชนี <code>DXY</code>, บอนด์ยีลด์ <code>US10Y (^TNX)</code>, ตลาดหุ้น <code>S&amp;P 500 (^GSPC)</code> เพื่ออ่านโหมด Risk-On/Risk-Off และดูปฏิทินข่าวธนาคารกลาง (`Fed, ECB, BOE, BOJ, RBA, RBNZ, BOC, SNB`) เทียบ Actual vs Forecast</p>
+            <p><b>5. 💎 Key Levels &amp; Pivot:</b> แสดงแนวรับ-แนวต้านสำคัญ (PDH, PDL, PDC, Pivot PP/R1/R2/S1/S2, PWH/PWL และแนวเลขกลม `.000/.500`) พร้อมระยะห่างเป็น <b>Pips</b> และกระแสเงิน Currency ETF (`UUP, FXE, FXY`)</p>
+            <p><b>6. 📰 ข่าว Forex &amp; ธนาคารกลาง:</b> ดึงข่าวเศรษฐกิจโลกและข่าวไทยล่าสุด พร้อมปุ่มแปลพาดหัวเป็นภาษาไทยอัตโนมัติและสรุป Sentiment รวม</p>
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="card manual-sec" id="man-sec-3">
+          <h3><span>3️⃣ หมวดที่ 2: วิเคราะห์กราฟ &amp; สภาวะตลาด (Analyze)</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p><b>1. 📈 กราฟสด &amp; อินดิเคเตอร์ (3 โหมด + Gauge):</b></p>
+            <ul>
+              <li><b>โหมดที่ 1 — 🦥 กราฟ SLOTH:</b> กราฟแท่งเทียนพร้อมกรอบ Session (Sydney/Tokyo/London/NY), กล่องวัดเป้า <b>R:R Box</b> (โซนเขียว TP / โซนแดง SL), EMA 20/50/200, Bollinger Bands, VWAP, Fibonacci, Volume, RSI(14) และ MACD(12,26,9)</li>
+              <li><b>โหมดที่ 2 — 📺 TradingView Pro:</b> กราฟ TradingView เต็มรูปแบบ (`OANDA:EURUSD`, `OANDA:GBPUSD`, `OANDA:USDJPY`, ฯลฯ) พร้อมเครื่องมือวาดเส้นและตี Fibonacci</li>
+              <li><b>โหมดที่ 3 — 🪟 Split-Screen:</b> เปิดกราฟ <code>OANDA:EURUSD</code> คู่กับ <code>TVC:DXY</code> ในหน้าเดียวเพื่อเช็กความสอดคล้อง</li>
+              <li><b>Technical Gauge &amp; คีย์ลัด:</b> หน้าปัดเข็มวัดสัญญาณ TradingView ด้านล่าง + คีย์ลัดคีย์บอร์ด: <code>1</code> (5m), <code>2</code> (15m), <code>3</code> (1h), <code>4</code> (4h), <code>R</code> (รีเฟรช), <code>D</code> (หน้าแรก), <code>C</code> (หน้ากราฟ)</li>
+            </ul>
+            <p><b>2. 🧭 สแกน 5 ไทม์เฟรม (MTF):</b> ตรวจความสอดคล้องของ `5m`, `15m`, `1h`, `4h`, `1d` พร้อมกัน แนะนำเข้าเทรดเมื่อ Confluence &ge; 60%–80%</p>
+            <p><b>3. ⏰ สถิติชั่วโมงเทรด (Edge Heatmap):</b> สรุปค่าเฉลี่ยการแกว่ง (Pips) และ % ปิดเขียวแยกตาม <b>5 Session</b> และรายชั่วโมง `00:00–23:00 น.` + วันจันทร์–ศุกร์ เพื่อเลือกเทรดเฉพาะช่วงที่คู่เงินวิ่งดี</p>
+            <p><b>4. 🔗 ความสัมพันธ์คู่เงิน (Correlation) &amp; 🌍 เทียบสินทรัพย์โลก:</b> คำนวณค่าสหสัมพันธ์ `r` (30 วัน &amp; 90 วัน) เทียบกับ DXY, US10Y, S&amp;P 500 และคู่เงินอื่น เพื่อหลีกเลี่ยงการเปิด 2 ไม้ที่วิ่งซ้ำทางกัน</p>
+          </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="card manual-sec" id="man-sec-4">
+          <h3><span>4️⃣ เครื่องมือระดับสถาบัน (🏆 Regime / Prop Firm / Exposure / Banks / COT)</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p>รวม 5 เครื่องมือระดับกองทุนไว้ในแท็บ <b>🏆 Regime / Prop Firm / COT</b>:</p>
+            <ul>
+              <li><b>1. 📊 Market Regime Detector:</b> วิเคราะห์ `ADX(14)`, `Volatility Ratio (ATR14/50)` และ `Bollinger Width` เพื่อบอกว่าตลาดกำลังอยู่ในโหมด <code>TRENDING</code> (ใช้ Breakout/EMA), <code>RANGING</code> (ใช้ Mean Reversion), <code>TRANSITION</code>, หรือ <code>SHOCK</code> (แนะนำลด Lot เหลือ 0.5x)</li>
+              <li><b>2. 🏆 Prop Firm Challenge Tracker:</b> รองรับ Preset ของ <b>FTMO, FundingPips, The5ers</b> และ Custom — แสดงแถบความคืบหน้า Profit Target, Daily Drawdown คงเหลือ, Overall Drawdown คงเหลือ และจำนวนวันเทรดขั้นต่ำ (เชื่อมข้อมูลจาก Demo Portfolio หรือ Trade Journal ได้)</li>
+              <li><b>3. 🛡️ Currency Exposure Guard:</b> แยกออเดอร์ที่เปิดอยู่ทั้งหมดเป็น Net Long / Net Short รายสกุลเงิน (เช่น เปิด Buy EUR/USD + Buy GBP/USD = Short USD รวม 2 เท่า) และเตือนทันทีเมื่อเกิน `0.50 Lot` ในสกุลเดียว</li>
+              <li><b>4. 🏦 Central Bank Policy Rates &amp; Carry Matrix:</b> เทียบอัตราดอกเบี้ยนโยบายล่าสุดของ 8 ธนาคารกลาง G8 (`Fed, BOE, RBA, RBNZ, BOC, ECB, BOJ, SNB`) และส่วนต่างดอกเบี้ยว่าคู่ไหนฝั่งไหนได้ Swap บวก</li>
+              <li><b>5. 🏦 COT Report (CFTC Futures):</b> ดึงข้อมูลสถานะ <b>Non-Commercial (Hedge Funds / รายใหญ่)</b> ทั้ง Long, Short, Net Position และ % of Open Interest ของทั้ง 8 สกุลเงินหลัก</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="card manual-sec" id="man-sec-5">
+          <h3><span>5️⃣ หมวดที่ 3: วางแผน, ทดสอบ &amp; คุมความเสี่ยง (Plan)</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p><b>1. ⚡ 1-Click Scorecard &amp; 🤖 AI วิเคราะห์ Forex (สด):</b> สรุปคะแนนทุกมิติในคลิกเดียว และคุยถามตอบกับ AI Analyst (ใส่ Gemini API Key ในหน้าตั้งค่าเพื่อให้วิเคราะห์เชิงลึก หรือใช้โหมด Rule-based ฟรีได้ทันที)</p>
+            <p><b>2. 🎯 Entry / Exit &amp; Killzone Alerts:</b></p>
+            <ul>
+              <li>ตรวจสัญญาณ Breakout (Asia/London/NY/Level) และสร้างแผน Exit Plan (กำหนด SL จาก ATR/Session/ราคา และ TP แบบ `1.5R / 2R / 3R` หรือราคาเอง)</li>
+              <li>ตั้ง <b>Price Alerts</b> แจ้งเตือนเข้า <b>LINE / Telegram</b>, รับ Webhook จาก TradingView, ตั้งสรุปตลาดเช้า-ค่ำ และเปิด <b>⚡ Killzone Auto-Alert</b> เพื่อส่งกรอบ Asia High/Low เข้ามือถืออัตโนมัติเวลา `13:55 น.` และ `18:55 น.`</li>
+            </ul>
+            <p><b>3. 🛡️ Lot / Time Machine / Risk &amp; A+ Setup Gate:</b></p>
+            <ul>
+              <li><b>Time Machine 10,000 รอบ:</b> จำลองราคา Monte Carlo จากข้อมูล 5 นาที/15 นาที ย้อนหลัง 60 วัน เพื่อดูโอกาสชน TP ก่อน SL (%) และค่าคาดหวัง `Avg R`</li>
+              <li><b>Budget &amp; Lot Sizing (0.01+ Lot):</b> คำนวณขนาด Lot ที่พอดีกับงบขาดทุนสูงสุดต่อไม้ แยก Pip Value ระหว่างคู่ลงท้าย USD กับคู่ JPY/CHF/CAD อัตโนมัติ</li>
+              <li><b>📉 Dynamic Losing-Streak Guard:</b> หากเปิดใช้งาน เมื่อแพ้ติดกัน 2 ไม้ระบบจะลด Lot เหลือ `75%` และแพ้ติดกัน 3+ ไม้ลดเหลือ `50%` อัตโนมัติจนกว่าจะกลับมาชนะ</li>
+              <li><b>🛡️ 8-Rule Risk Manager:</b> ต้องขึ้น <b>PASS</b> ทั้ง 8 ข้อ (มี SL, ไม่เกิน Max Loss/ไม้, R:R ถึงเกณฑ์, ไม่เกิน Daily Loss, ไม่เกินจำนวนไม้/วัน, ไม่อยู่ช่วง Rollover, ไม่มีข่าวแดง 30 นาที, ไม่ Over-Exposed)</li>
+              <li><b>📋 Pre-Trade A+ Gate &amp; 1-Click Order Ticket:</b> เช็ก 4 ข้อก่อนคัดลอก Ticket ไปวางใน <b>MT4 / MT5 / cTrader</b> หรือ Copy JSON</li>
+            </ul>
+            <p><b>4. ⏪ Bar Replay &amp; ทดสอบ 4 สูตร:</b> ฝึกเทรดย้อนหลังทีละแท่งแบบ TradingView Bar Replay และทดสอบเปรียบเทียบ Win Rate / Profit Factor ของ 4 สูตร (`Trend EMA`, `VWAP+RSI`, `BB Squeeze`, **`London Open Breakout`**)</p>
+          </div>
+        </div>
+
+        <!-- SECTION 6 -->
+        <div class="card manual-sec" id="man-sec-6">
+          <h3><span>6️⃣ หมวดที่ 4–5: ฝึกเทรด, บันทึกผล, สมาชิก &amp; Daily Routine มืออาชีพ</span></h3>
+          <div style="font-size:14px; line-height:1.75; color:#cbd5e1;">
+            <p><b>1. 🧪 ประเมินความเสี่ยง 8 ระดับ &amp; พอร์ตเดโม่:</b> ทำแบบทดสอบ 7 ข้อเพื่อรู้สไตล์เทรดที่เหมาะกับตัวเอง แล้วฝึก BUY/SELL ด้วยเงินจำลอง `$10,000 USD` ใน 16 คู่เงิน (ขนาด `0.01+ Lot`) ดู Pips และกำไรขาดทุนสด</p>
+            <p><b>2. 🎲 จำลองปั้นพอร์ต &amp; Streak:</b> จำลองเส้นโค้งเงินทุน 200 ไม้ เพื่อหา % Risk ที่ปลอดภัย (Quarter-Kelly) และโอกาสเกิด Drawdown</p>
+            <p><b>3. 📒 Trade Journal &amp; AI Review:</b> บันทึกทุกไม้ที่เทรดจริงพร้อมระบุ <b>Session</b> และ <b>วินัย/ข้อผิดพลาด</b> (`✅ ทำตามแผน 100%`, `❌ FOMO`, `❌ เข้าก่อนข่าวแดง`, `❌ Overtrade`, `❌ เลื่อน SL`) เพื่อให้ AI Review สรุปได้ว่าคุณทำเงินได้ดีที่สุดในช่วงเวลาใด และเสียเงินจากนิสัยใด — พร้อมปุ่ม <b>Export CSV</b></p>
+            <p><b>4. 👤 ระบบสมาชิก, Recovery Code &amp; Backup/Restore:</b> ในหน้าโปรไฟล์สมาชิก สามารถตั้งค่า LINE/Telegram/Gemini Key, เปลี่ยนรหัสผ่าน, ดู Recovery Code และ Export/Restore ข้อมูลทั้งหมดเป็นไฟล์ `.json` ได้</p>
+            <div style="margin-top:10px; padding:12px 14px; border-radius:10px; background:rgba(6,182,212,0.08); border:1px solid rgba(34,211,238,0.3);">
+              <b style="color:#67e8f9;">🏆 ตาราง Daily Routine แนะนำสำหรับเทรดเดอร์ Forex:</b>
+              <ul style="margin:6px 0 0 18px;">
+                <li><b>13:45 น. (ก่อน London Open):</b> เปิด <b>ป๊อบอัพ Briefing</b> → เช็ก <b>💪 Currency Strength</b> → เปิด <b>📡 สแกน 10 คู่เงิน</b> เลือกคู่ A+ ที่มี MTF &ge; 60% และตรงกับ <b>Market Regime</b></li>
+                <li><b>18:45 น. (ก่อน London+NY Overlap):</b> เช็ก <b>🌐 ปฏิทินข่าวแดง</b> (ห้ามเข้าก่อนข่าว 30 นาที) → วางแผน SL/TP → ตรวจ <b>🛡️ 8-Rule Risk (PASS)</b> &amp; <b>A+ Gate (4/4)</b> → ส่ง Order</li>
+                <li><b>หลังปิดไม้ / สิ้นวัน:</b> บันทึกผลลง <b>📒 Trade Journal</b> ระบุ Session และวินัย → ทบทวน AI Review ทุกสุดสัปดาห์</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -2802,6 +2946,14 @@
         document.querySelector('aside')?.classList.remove('open');
       });
     });
+
+    function filterManualSections() {
+      const q = (document.getElementById('manual-search')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('.manual-sec').forEach(el => {
+        const txt = (el.textContent || '').toLowerCase();
+        el.style.display = (!q || txt.includes(q)) ? 'flex' : 'none';
+      });
+    }
 
     function toggleMobileMenu() {
       document.querySelector('aside')?.classList.toggle('open');
