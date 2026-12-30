@@ -1,93 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
-    <radialGradient id="bgGlow" cx="72%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#040914" stop-opacity="1"/>
+    <radialGradient id="meshCyan" cx="78%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.20"/>
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="leftGlow" cx="15%" cy="18%" r="55%">
+    <radialGradient id="meshIndigo" cx="18%" cy="15%" r="52%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#0f172a" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="meshEmerald" cx="62%" cy="88%" r="48%">
       <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="bottomGlow" cx="45%" cy="92%" r="50%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#040914" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="fxLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.08"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+    <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.05"/>
+      <stop offset="45%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.25"/>
     </linearGradient>
-    <linearGradient id="slothFx" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.26"/>
-      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.12"/>
+    <linearGradient id="waveSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06"/>
     </linearGradient>
+    <pattern id="microGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#38bdf8" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="60" cy="60" r="1" fill="#22d3ee" fill-opacity="0.14"/>
+    </pattern>
   </defs>
 
-  <!-- Base Ocean Midnight -->
-  <rect width="1920" height="1080" fill="#040914"/>
-  <rect width="1920" height="1080" fill="url(#bgGlow)"/>
-  <rect width="1920" height="1080" fill="url(#leftGlow)"/>
-  <rect width="1920" height="1080" fill="url(#bottomGlow)"/>
+  <!-- Deep Obsidian Base + Atmospheric Mesh -->
+  <rect width="1920" height="1080" fill="#030712"/>
+  <rect width="1920" height="1080" fill="url(#microGrid)"/>
+  <rect width="1920" height="1080" fill="url(#meshCyan)"/>
+  <rect width="1920" height="1080" fill="url(#meshIndigo)"/>
+  <rect width="1920" height="1080" fill="url(#meshEmerald)"/>
 
-  <!-- Global FX Coordinate Grid & Session Arcs -->
-  <g stroke="#22d3ee" stroke-opacity="0.045" stroke-width="1">
-    <line x1="0" y1="220" x2="1920" y2="220"/>
-    <line x1="0" y1="440" x2="1920" y2="440"/>
-    <line x1="0" y1="660" x2="1920" y2="660"/>
-    <line x1="0" y1="880" x2="1920" y2="880"/>
-    <line x1="380" y1="0" x2="380" y2="1080"/>
-    <line x1="760" y1="0" x2="760" y2="1080"/>
-    <line x1="1140" y1="0" x2="1140" y2="1080"/>
-    <line x1="1520" y1="0" x2="1520" y2="1080"/>
-    <path d="M 140 760 Q 640 240 1360 480" fill="none" stroke="#10b981" stroke-opacity="0.14" stroke-dasharray="6,8" stroke-width="1.5"/>
-    <path d="M 280 920 Q 820 420 1720 260" fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-dasharray="6,8" stroke-width="1.5"/>
+  <!-- Precision Orbital Telemetry Rings (Top-Right) -->
+  <g transform="translate(1520, 260)" fill="none">
+    <circle r="420" stroke="#22d3ee" stroke-opacity="0.07" stroke-width="1"/>
+    <circle r="330" stroke="#38bdf8" stroke-opacity="0.10" stroke-width="1.2" stroke-dasharray="8 12"/>
+    <circle r="240" stroke="#10b981" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 9"/>
+    <circle r="150" stroke="#6366f1" stroke-opacity="0.14" stroke-width="1.5"/>
+    <line x1="-450" y1="0" x2="450" y2="0" stroke="#22d3ee" stroke-opacity="0.05" stroke-width="1"/>
+    <line x1="0" y1="-450" x2="0" y2="450" stroke="#22d3ee" stroke-opacity="0.05" stroke-width="1"/>
   </g>
 
-  <!-- Subtle Floating FX Pair Watermarks -->
-  <g fill="#22d3ee" fill-opacity="0.07" font-family="monospace" font-weight="700" font-size="22">
-    <text x="120" y="180">EUR/USD</text>
-    <text x="480" y="340">GBP/USD</text>
-    <text x="220" y="560">USD/JPY</text>
-    <text x="680" y="840">AUD/USD</text>
+  <!-- Neural Liquidity Flow Curves -->
+  <g fill="none">
+    <path d="M 0 880 C 320 820, 560 910, 880 760 C 1180 620, 1480 680, 1920 420" stroke="url(#waveCyan)" stroke-width="2.5"/>
+    <path d="M 0 930 C 360 890, 640 780, 960 810 C 1280 840, 1560 590, 1920 510" stroke="url(#waveSoft)" stroke-width="1.8"/>
+    <path d="M 0 790 C 420 740, 720 840, 1120 670 C 1440 530, 1680 560, 1920 340" stroke="url(#waveSoft)" stroke-width="1.2" stroke-dasharray="5 7"/>
   </g>
 
-  <!-- Background Cyan/Emerald Candlestick Wave -->
-  <g opacity="0.20">
-    <path d="M 80 860 Q 320 790 520 820 T 940 650 T 1360 520 T 1860 300" fill="none" stroke="url(#fxLine)" stroke-width="3"/>
-    <g fill="#10b981" stroke="#34d399" stroke-width="2">
-      <line x1="180" y1="770" x2="180" y2="890"/><rect x="168" y="800" width="24" height="60" rx="3"/>
-      <line x1="260" y1="740" x2="260" y2="850"/><rect x="248" y="765" width="24" height="55" rx="3"/>
-      <line x1="420" y1="710" x2="420" y2="820"/><rect x="408" y="730" width="24" height="60" rx="3"/>
-      <line x1="500" y1="680" x2="500" y2="800"/><rect x="488" y="705" width="24" height="65" rx="3"/>
-      <line x1="580" y1="640" x2="580" y2="750"/><rect x="568" y="660" width="24" height="55" rx="3"/>
-      <line x1="740" y1="590" x2="740" y2="710"/><rect x="728" y="615" width="24" height="60" rx="3"/>
-      <line x1="820" y1="550" x2="820" y2="670"/><rect x="808" y="575" width="24" height="65" rx="3"/>
-      <line x1="900" y1="510" x2="900" y2="630"/><rect x="888" y="535" width="24" height="60" rx="3"/>
+  <!-- Sleek Minimal Quant Candlestick Array (Bottom-Right) -->
+  <g opacity="0.22">
+    <g fill="#10b981" stroke="#34d399" stroke-width="1.5">
+      <line x1="1260" y1="740" x2="1260" y2="830"/><rect x="1252" y="762" width="16" height="44" rx="2"/>
+      <line x1="1310" y1="710" x2="1310" y2="800"/><rect x="1302" y="730" width="16" height="46" rx="2"/>
+      <line x1="1410" y1="660" x2="1410" y2="755"/><rect x="1402" y="682" width="16" height="48" rx="2"/>
+      <line x1="1460" y1="620" x2="1460" y2="715"/><rect x="1452" y="640" width="16" height="50" rx="2"/>
+      <line x1="1560" y1="585" x2="1560" y2="680"/><rect x="1552" y="604" width="16" height="46" rx="2"/>
+      <line x1="1660" y1="520" x2="1660" y2="615"/><rect x="1652" y="542" width="16" height="50" rx="2"/>
+      <line x1="1710" y1="485" x2="1710" y2="585"/><rect x="1702" y="505" width="16" height="52" rx="2"/>
     </g>
-    <g fill="#06b6d4" stroke="#22d3ee" stroke-width="2">
-      <line x1="340" y1="760" x2="340" y2="880"/><rect x="328" y="785" width="24" height="65" rx="3"/>
-      <line x1="660" y1="660" x2="660" y2="770"/><rect x="648" y="685" width="24" height="55" rx="3"/>
+    <g fill="#06b6d4" stroke="#22d3ee" stroke-width="1.5">
+      <line x1="1360" y1="720" x2="1360" y2="805"/><rect x="1352" y="742" width="16" height="38" rx="2"/>
+      <line x1="1510" y1="635" x2="1510" y2="720"/><rect x="1502" y="655" width="16" height="40" rx="2"/>
+      <line x1="1610" y1="575" x2="1610" y2="660"/><rect x="1602" y="595" width="16" height="42" rx="2"/>
     </g>
   </g>
 
-  <!-- Stylized SLOTH Forex Emblem -->
-  <g transform="translate(1360, 480)" opacity="0.92">
-    <circle cx="0" cy="0" r="305" fill="none" stroke="#10b981" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4,10"/>
-    <circle cx="0" cy="0" r="275" fill="none" stroke="#06b6d4" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="12,8"/>
-    <circle cx="0" cy="0" r="245" fill="url(#slothFx)" stroke="#22d3ee" stroke-opacity="0.26" stroke-width="2.5"/>
-    <ellipse cx="0" cy="10" rx="195" ry="170" fill="#061020" fill-opacity="0.78" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="3"/>
-    <ellipse cx="0" cy="22" rx="150" ry="125" fill="#0d1b33" fill-opacity="0.68"/>
-    <ellipse cx="-72" cy="-5" rx="54" ry="38" transform="rotate(-16 -72 -5)" fill="#040914" fill-opacity="0.88" stroke="#06b6d4" stroke-opacity="0.34" stroke-width="2"/>
-    <ellipse cx="72" cy="-5" rx="54" ry="38" transform="rotate(16 72 -5)" fill="#040914" fill-opacity="0.88" stroke="#06b6d4" stroke-opacity="0.34" stroke-width="2"/>
-    <rect x="-126" y="-34" width="106" height="58" rx="16" fill="#06b6d4" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
-    <rect x="20" y="-34" width="106" height="58" rx="16" fill="#06b6d4" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
-    <line x1="-20" y1="-8" x2="20" y2="-8" stroke="#67e8f9" stroke-opacity="0.62" stroke-width="3.5"/>
-    <polyline points="-108,8 -88,-6 -68,2 -42,-16" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="2.5"/>
-    <polyline points="38,8 58,-6 78,2 104,-16" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="2.5"/>
-    <ellipse cx="0" cy="46" rx="22" ry="14" fill="#22d3ee" fill-opacity="0.5"/>
-    <path d="M -38 78 Q 0 104 38 78" fill="none" stroke="#67e8f9" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round"/>
-    <text x="0" y="-172" text-anchor="middle" fill="#67e8f9" fill-opacity="0.48" font-family="monospace" font-size="22" font-weight="700">$ • € • £ • ¥</text>
+  <!-- Minimal Geometric HUD Corner Accents -->
+  <g stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.5" fill="none">
+    <polyline points="40,70 40,40 70,40"/>
+    <polyline points="1850,40 1880,40 1880,70"/>
+    <polyline points="40,1010 40,1040 70,1040"/>
+    <polyline points="1850,1040 1880,1040 1880,1010"/>
+  </g>
+
+  <!-- Subtle Institutional Monogram Watermark -->
+  <g transform="translate(1520, 260)" opacity="0.22" text-anchor="middle">
+    <text y="-6" fill="#67e8f9" font-family="monospace" font-size="28" font-weight="800" letter-spacing="6">SLOTH FX</text>
+    <text y="22" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="600" letter-spacing="4">QUANT TERMINAL</text>
   </g>
 </svg>
