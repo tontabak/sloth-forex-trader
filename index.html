@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#040914" />
+  <meta name="theme-color" content="#030712" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="/sloth-bg.png" />
+  <meta name="apple-mobile-web-app-title" content="SLOTH FX" />
+  <link rel="icon" href="/sloth-fx-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/sloth-fx-icon.svg" />
   <link rel="manifest" href="/manifest.json" />
   <title>SLOTH Forex Trader — ศูนย์ควบคุมเทรด Forex</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -485,6 +487,7 @@
           <button class="btn" id="auth-login-btn" onclick="openAuthModal('login')" style="padding:4px 10px; font-size:12.5px;">🔑 เข้าสู่ระบบ</button>
           <button class="btn primary" id="auth-reg-btn" onclick="openAuthModal('register')" style="padding:4px 10px; font-size:12.5px;">📝 สมัครสมาชิก</button>
           <button class="btn" id="auth-logout-btn" onclick="logoutUser()" style="padding:4px 10px; font-size:12.5px; display:none;">🚪 ออกจากระบบ</button>
+          <button class="btn cyan" id="pwa-install-btn" onclick="installPwaApp()" style="padding:4px 10px; font-size:12.5px;">📲 ติดตั้งแอป</button>
         </div>
         <div id="top-selected-strip" class="mono" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:5px 10px; border-radius:8px; background:rgba(6,182,212,0.08); border:1px solid rgba(34,211,238,0.22); font-size:12.5px; color:#e2e8f0;">
           <span>💱 กำลังโหลดข้อมูลคู่เงินที่เลือก...</span>
@@ -543,9 +546,10 @@
           <!-- ⚡ Daily Command Briefing: Alerts, Key Intel, Todos & Breaking News -->
           <div id="dash-command-box" style="padding:14px 16px; border-radius:14px; background:linear-gradient(135deg, rgba(6,182,212,0.10), rgba(16,185,129,0.06), rgba(4,9,20,0.92)); border:1px solid rgba(34,211,238,0.35); display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:15.5px; font-weight:800; color:#67e8f9;">⚡ Daily Command Briefing — สิ่งสำคัญที่ต้องรู้และทำทันที</span>
                 <span class="badge ok" id="cmd-live-badge">LIVE BRIEFING</span>
+                <span class="badge" id="dash-news-countdown">⏰ รอบข่าวถัดไป: --:--:--</span>
               </div>
               <div style="display:flex; gap:6px;">
                 <button class="btn cyan" onclick="openBriefingModal()" style="padding:4px 10px; font-size:12px;">🔔 เปิดป๊อปอัพแจ้งเตือน</button>
@@ -894,6 +898,13 @@
             <span class="badge" id="pf-status-badge">-</span>
           </h3>
           <p class="desc">ติดตามเป้าหมายกำไร (Profit Target) และเพดานขาดทุนรายวัน/รวม (Daily &amp; Overall Drawdown) แบบเรียลไทม์ ป้องกันสอบตกเพราะเทรดเกินลิมิต</p>
+          <div class="row" style="gap:6px; margin-bottom:4px;">
+            <span style="font-size:12.5px; color:var(--muted); font-weight:600;">⚡ ตั้งค่าด่วน:</span>
+            <button class="btn" onclick="applyQuickPropPreset('ftmo100')" style="padding:4px 10px; font-size:12.5px;">🏆 FTMO 100K</button>
+            <button class="btn" onclick="applyQuickPropPreset('fundingpips50')" style="padding:4px 10px; font-size:12.5px;">⚡ FundingPips 50K</button>
+            <button class="btn" onclick="applyQuickPropPreset('the5ers25')" style="padding:4px 10px; font-size:12.5px;">🛡️ The5ers 25K</button>
+            <button class="btn" onclick="applyQuickPropPreset('starter10')" style="padding:4px 10px; font-size:12.5px;">🐢 Starter 10K</button>
+          </div>
           <div class="row">
             <div class="field">
               <label>กองทุน (Preset)</label>
@@ -2340,6 +2351,10 @@
               <div style="font-size:12.5px; color:var(--muted); margin-top:6px;">
                 💡 LINE Notify ยุติบริการแล้ว จึงใช้ <b>LINE Messaging API</b> (สร้างฟรีที่ LINE Developers Console → Messaging API → คัดลอก Channel Access Token และ Your user ID)
               </div>
+              <div style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#070a12; border:1px solid rgba(34,211,238,0.22); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:12.5px; color:#cbd5e1;">☁️ <b>Render Cloud Bot 24/7:</b> คัดลอกชื่อตัวแปร Environment Variables ไปวางใน Render Dashboard → Environment</span>
+                <button class="btn" onclick="copyRenderEnvVars()" style="padding:4px 10px; font-size:12px;">📋 คัดลอก Env Vars</button>
+              </div>
             </div>
           </details>
           <details class="guide">
@@ -2435,6 +2450,31 @@
 
       <!-- TAB 4: RISK, TIME MACHINE, BUDGET & LOT SIZING -->
       <section class="section" id="tab-risk">
+        <!-- High-Impact News Countdown Lock -->
+        <div class="card gold-edge" id="news-countdown-card">
+          <h3>
+            <span>⏰ High-Impact News Countdown &amp; Auto-Lock (กันพอร์ตแตกก่อนข่าวแดง)</span>
+            <span class="badge ok" id="news-lock-status">🟢 SAFE TO TRADE</span>
+          </h3>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div id="news-next-title" style="font-size:15px; font-weight:700; color:#ecfeff;">กำลังคำนวณรอบข่าว/ตลาดสำคัญถัดไป...</div>
+              <div id="news-next-sub" class="mono" style="font-size:13px; color:var(--muted);">--</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="mono" id="news-countdown-clock" style="font-size:22px; font-weight:800; color:#67e8f9; padding:6px 14px; border-radius:10px; background:#070a12; border:1px solid rgba(34,211,238,0.28);">--:--:--</div>
+              <select id="news-lock-mins" onchange="saveNewsLockPrefs()" style="font-size:13px; padding:6px 10px;">
+                <option value="15">ล็อกก่อนข่าว 15 นาที</option>
+                <option value="30" selected>ล็อกก่อนข่าว 30 นาที</option>
+                <option value="60">ล็อกก่อนข่าว 60 นาที</option>
+              </select>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:13.5px; color:#e2e8f0;">
+                <input type="checkbox" id="news-lock-enabled" checked onchange="saveNewsLockPrefs()" style="width:auto;" /> เปิดล็อกเตือนก่อนข่าวแรง
+              </label>
+            </div>
+          </div>
+        </div>
+
         <!-- Time Machine -->
         <div class="card gold-edge">
           <h3>
@@ -2486,6 +2526,13 @@
                 <button class="btn primary" id="rp-balanced" onclick="applyRiskProfile('balanced')" style="flex:1; justify-content:center; padding:7px 8px; font-size:13px;">⚖️ สมดุล (1.0%)</button>
                 <button class="btn" id="rp-growth" onclick="applyRiskProfile('growth')" style="flex:1; justify-content:center; padding:7px 8px; font-size:13px;">🔥 เติบโต (1.5%)</button>
                 <button class="btn" id="rp-aggressive" onclick="applyRiskProfile('aggressive')" style="flex:1; justify-content:center; padding:7px 8px; font-size:13px;">⚡ ซิ่ง (2.0%)</button>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted); font-weight:600; margin-top:4px;">🏆 สูตรพอร์ตสอบ Prop Firm (ตั้งงบ + ลิมิตต่อไม้ + Daily Limit อัตโนมัติ):</div>
+              <div class="row" style="gap:6px;">
+                <button class="btn" onclick="applyQuickRiskPreset('ftmo100')" style="padding:5px 10px; font-size:12px;">🏆 FTMO 100K (1%)</button>
+                <button class="btn" onclick="applyQuickRiskPreset('funded50')" style="padding:5px 10px; font-size:12px;">⚡ FundedNext 50K (0.75%)</button>
+                <button class="btn" onclick="applyQuickRiskPreset('safe3')" style="padding:5px 10px; font-size:12px;">🛡️ Conservative 25K (0.5%)</button>
+                <button class="btn" onclick="applyQuickRiskPreset('sloth5')" style="padding:5px 10px; font-size:12px;">🐢 SLOTH 5K (1%)</button>
               </div>
             </div>
             <div class="row">
@@ -6188,7 +6235,157 @@
       updateEaEvaluator();
     }
 
-    document.addEventListener('DOMContentLoaded', () => { updateEaEvaluator(); });
+    document.addEventListener('DOMContentLoaded', () => {
+      updateEaEvaluator();
+      initNewsLockPrefs();
+      updateNewsCountdownLock();
+      setInterval(updateNewsCountdownLock, 1000);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+    });
+
+    // --- PWA Install Prompt ---
+    let _deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      _deferredPwaPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+    async function installPwaApp() {
+      if (_deferredPwaPrompt) {
+        _deferredPwaPrompt.prompt();
+        await _deferredPwaPrompt.userChoice;
+        _deferredPwaPrompt = null;
+        return;
+      }
+      alert('📲 วิธีติดตั้ง SLOTH FX เป็นแอปบนมือถือ:\n\n• iPhone (Safari): กดปุ่ม แชร์ (Share) ด้านล่าง → เลือก "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)\n• Android (Chrome): กดเมนู ⋮ มุมขวาบน → เลือก "ติดตั้งแอป" (Install app) หรือ "เพิ่มลงหน้าจอหลัก"');
+    }
+
+    // --- 1-Click Risk & Prop Firm Presets ---
+    function applyQuickRiskPreset(mode) {
+      const presets = {
+        ftmo100:  { budget: 100000, riskPct: 1.0,  maxLoss: 1000, dailyLoss: 4500, maxTrades: 4, minRr: 1.5, cashBuf: 10, maxPos: 75, label: 'FTMO 100K (1% Risk / 4.5% Daily Guard)' },
+        funded50: { budget: 50000,  riskPct: 0.75, maxLoss: 375,  dailyLoss: 2000, maxTrades: 4, minRr: 1.5, cashBuf: 10, maxPos: 75, label: 'FundedNext 50K (0.75% Risk)' },
+        safe3:    { budget: 25000,  riskPct: 0.5,  maxLoss: 125,  dailyLoss: 750,  maxTrades: 3, minRr: 2.0, cashBuf: 15, maxPos: 60, label: 'Conservative Safe (0.5% Risk / R:R 2.0)' },
+        sloth5:   { budget: 5000,   riskPct: 1.0,  maxLoss: 50,   dailyLoss: 150,  maxTrades: 3, minRr: 1.5, cashBuf: 10, maxPos: 75, label: 'SLOTH Personal 5K (1% Risk)' },
+      };
+      const p = presets[mode];
+      if (!p) return;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setV('cfg-budget', p.budget);
+      setV('cfg-risk-pct', p.riskPct);
+      setV('cfg-max-loss', p.maxLoss);
+      setV('cfg-daily-loss', p.dailyLoss);
+      setV('cfg-max-trades', p.maxTrades);
+      setV('cfg-min-rr', p.minRr);
+      setV('cfg-cash-buf', p.cashBuf);
+      setV('cfg-max-pos', p.maxPos);
+      if (typeof saveConfig === 'function') saveConfig();
+      if (typeof calculateSizing === 'function') calculateSizing();
+      const box = document.getElementById('size-result');
+      if (box) box.innerHTML = `<span style="color:#34d399;">✅ โหลดสูตร ${p.label} เรียบร้อยแล้ว!</span><br/>` + box.innerHTML;
+    }
+
+    function applyQuickPropPreset(mode) {
+      const map = {
+        ftmo100:       { preset: 'ftmo', size: 100000, target: 10, daily: 5, overall: 10 },
+        fundingpips50: { preset: 'fundingpips', size: 50000, target: 8, daily: 5, overall: 10 },
+        the5ers25:     { preset: 'the5ers', size: 25000, target: 8, daily: 5, overall: 10 },
+        starter10:     { preset: 'ftmo', size: 10000, target: 10, daily: 5, overall: 10 },
+      };
+      const p = map[mode];
+      if (!p) return;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setV('pf-preset', p.preset);
+      setV('pf-size', p.size);
+      setV('pf-target', p.target);
+      setV('pf-daily-dd', p.daily);
+      setV('pf-overall-dd', p.overall);
+      if (typeof savePropFirm === 'function') savePropFirm();
+    }
+
+    // --- Render Cloud Env Quick-Copy ---
+    function copyRenderEnvVars() {
+      const txt = 'TELEGRAM_BOT_TOKEN=\nTELEGRAM_CHAT_ID=\nLINE_CHANNEL_ACCESS_TOKEN=\nLINE_USER_ID=\nWEBHOOK_SECRET=';
+      navigator.clipboard?.writeText(txt).then(() => {
+        alert('✅ คัดลอกชื่อ Render Environment Variables แล้ว! นำไปวางใน Render Dashboard → Environment ได้เลยครับ');
+      }).catch(() => {
+        prompt('คัดลอก Environment Variables ด้านล่าง:', txt);
+      });
+    }
+
+    // --- High-Impact News Countdown Lock ---
+    function initNewsLockPrefs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('sloth_news_lock') || '{}');
+        const en = document.getElementById('news-lock-enabled');
+        const mins = document.getElementById('news-lock-mins');
+        if (en && typeof saved.enabled === 'boolean') en.checked = saved.enabled;
+        if (mins && saved.mins) mins.value = String(saved.mins);
+      } catch (_) {}
+    }
+    function saveNewsLockPrefs() {
+      const en = document.getElementById('news-lock-enabled')?.checked ?? true;
+      const mins = Number(document.getElementById('news-lock-mins')?.value || 30);
+      localStorage.setItem('sloth_news_lock', JSON.stringify({ enabled: en, mins }));
+      updateNewsCountdownLock();
+    }
+    function getNextHighImpactWindowBkk() {
+      const now = new Date();
+      const bkk = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+      const slots = [
+        { h: 14, m: 0, title: '🇬🇧 London Open + EU/UK Macro Window', cur: 'EUR / GBP' },
+        { h: 19, m: 0, title: '🇺🇸 New York Session Open (Killzone)', cur: 'USD / Majors' },
+        { h: 19, m: 30, title: '🔴 US High-Impact Data Window (CPI / NFP / GDP / PPI)', cur: 'USD' },
+        { h: 21, m: 0, title: '🇺🇸 US ISM / Consumer Confidence / Fed Speak Window', cur: 'USD' },
+      ];
+      const curMin = bkk.getHours() * 60 + bkk.getMinutes();
+      const curSec = bkk.getSeconds();
+      let picked = null;
+      let diffSec = 0;
+      for (const s of slots) {
+        const slotMin = s.h * 60 + s.m;
+        if (slotMin > curMin || (slotMin === curMin && curSec === 0)) {
+          picked = s;
+          diffSec = (slotMin - curMin) * 60 - curSec;
+          break;
+        }
+      }
+      if (!picked) {
+        picked = slots[0];
+        diffSec = (24 * 60 - curMin + picked.h * 60 + picked.m) * 60 - curSec;
+      }
+      return { ...picked, diffSec };
+    }
+    function updateNewsCountdownLock() {
+      const ev = getNextHighImpactWindowBkk();
+      const h = String(Math.floor(ev.diffSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((ev.diffSec % 3600) / 60)).padStart(2, '0');
+      const s = String(ev.diffSec % 60).padStart(2, '0');
+      const timeStr = `${h}:${m}:${s}`;
+      const lockEnabled = document.getElementById('news-lock-enabled')?.checked ?? true;
+      const lockMins = Number(document.getElementById('news-lock-mins')?.value || 30);
+      const isLocked = lockEnabled && ev.diffSec <= lockMins * 60;
+
+      const dashPill = document.getElementById('dash-news-countdown');
+      if (dashPill) {
+        dashPill.textContent = isLocked ? `🔒 NEWS LOCK ${timeStr}` : `⏰ รอบข่าวถัดไป ${timeStr}`;
+        dashPill.className = isLocked ? 'badge err' : 'badge';
+      }
+      const clockEl = document.getElementById('news-countdown-clock');
+      const titleEl = document.getElementById('news-next-title');
+      const subEl = document.getElementById('news-next-sub');
+      const badgeEl = document.getElementById('news-lock-status');
+      if (clockEl) clockEl.textContent = timeStr;
+      if (titleEl) titleEl.textContent = ev.title;
+      if (subEl) subEl.textContent = `เวลาไทย ${String(ev.h).padStart(2,'0')}:${String(ev.m).padStart(2,'0')} น. • คู่เงินที่กระทบ: ${ev.cur}`;
+      if (badgeEl) {
+        badgeEl.textContent = isLocked ? `🔒 NEWS LOCK ACTIVE (< ${lockMins} นาที)` : '🟢 SAFE TO TRADE';
+        badgeEl.className = isLocked ? 'badge err' : 'badge ok';
+      }
+    }
   </script>
 <a href="/game" id="sloth-game-link" style="position:fixed;right:14px;bottom:14px;z-index:900;padding:10px 16px;border-radius:999px;background:#f5cf73;color:#1b1406;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0008">🦥 ฝึกในเกม</a>
 </body>

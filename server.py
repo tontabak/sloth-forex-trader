@@ -5026,15 +5026,38 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(svg_bytes)
             return
 
-        if parsed.path == "/manifest.json":
+        if parsed.path == "/sloth-fx-icon.svg":
+            icon_bytes = (WEBAPP_DIR / "sloth-fx-icon.svg").read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+            self.send_header("Content-Length", str(len(icon_bytes)))
+            self.end_headers()
+            self.wfile.write(icon_bytes)
+            return
+
+        if parsed.path == "/sw.js":
+            sw_bytes = (WEBAPP_DIR / "sw.js").read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "application/javascript; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Content-Length", str(len(sw_bytes)))
+            self.end_headers()
+            self.wfile.write(sw_bytes)
+            return
+
+        if parsed.path in ("/manifest.json", "/manifest.webmanifest"):
             manifest = {
                 "name": "SLOTH Forex Trader",
-                "short_name": "SLOTH Forex",
+                "short_name": "SLOTH FX",
+                "description": "ศูนย์ควบคุมเทรด Forex ระดับมืออาชีพ พร้อมสแกน 10 คู่เงินและคุมความเสี่ยงอัตโนมัติ",
                 "start_url": "/",
+                "scope": "/",
                 "display": "standalone",
-                "background_color": "#070a12",
-                "theme_color": "#070a12",
-                "icons": [{"src": "/sloth-fx-bg.svg", "sizes": "any", "type": "image/svg+xml"}],
+                "background_color": "#030712",
+                "theme_color": "#030712",
+                "icons": [
+                    {"src": "/sloth-fx-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+                ],
             }
             self.send_json(manifest)
             return
@@ -5130,21 +5153,6 @@ class Handler(BaseHTTPRequestHandler):
 
         if parsed.path == "/api/demo-portfolio":
             self.send_json(get_demo_portfolio())
-            return
-
-        if parsed.path == "/manifest.json":
-            manifest = {
-                "name": "SLOTH Forex Trader",
-                "short_name": "SLOTH Forex",
-                "start_url": "/",
-                "display": "standalone",
-                "background_color": "#070a12",
-                "theme_color": "#f59e0b",
-                "icons": [
-                    {"src": "/sloth-bg.png", "sizes": "512x512", "type": "image/png"}
-                ],
-            }
-            self.send_json(manifest)
             return
 
         if parsed.path == "/api/tv-webhooks":
